@@ -307,12 +307,23 @@ public class ProcessHwPdu {
                     return handle29213(info, hwTrapBody);
 
                 default:
+                    //as it is
                     return null;
             }
 
         } else {
+            //as it is
             return null;
         }
+
+
+//        we want to return only in one place here at the bottom
+        //handle TDF
+//        if(hwTrapBody.getSiteId().contains("TDF")){
+//            //handle the TDF part
+//
+//        }
+//        return hwTrapBody;
     }
     public String setUpServiceType(String siteId, String alarmCodeString, String siteName) {
 
@@ -438,12 +449,18 @@ public class ProcessHwPdu {
                         result = inputString.substring(0, 3) + inputString.substring(3, 6); //ok
                     }
                 }
+            }else{
+
+                //TDF SITE ID IS 10 CHARACTER STARTING FROM 1
+                return siteId;
             }
         }
 
 //        System.out.println("Modified Id: "+result);
 //
 //        System.out.println("****************************************");
+
+
 
         return result;
     }
